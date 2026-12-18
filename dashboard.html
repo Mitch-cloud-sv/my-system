@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - Class Schedule Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar" id="sidebar">
+
+    <div class="sidebar-logo">
+        <div class="small-logo">📚</div>
+
+        <div>
+            <h2>Class Schedule</h2>
+            <span>Management System</span>
+        </div>
+    </div>
+
+    <div class="menu">
+
+        <button id="teacherPortalMenu" onclick="showPage('teacherPortal')" class="menu-item" hidden>
+            <span>📚</span>
+            <span>My Subjects & Schedule</span>
+        </button>
+
+        <button onclick="showPage('home')" class="menu-item active">
+            <span>🏠</span>
+            <span>Dashboard</span>
+        </button>
+
+        <button onclick="showPage('teacher')" class="menu-item">
+            <span>👨‍🏫</span>
+            <span>Teacher</span>
+        </button>
+
+        <button onclick="showPage('schedule')" class="menu-item">
+            <span>📅</span>
+            <span>Class Schedule</span>
+        </button>
+
+        <button onclick="showPage('students')" class="menu-item">
+            <span>🎓</span>
+            <span>Students</span>
+        </button>
+
+        <button onclick="showPage('rooms')" class="menu-item">
+            <span>🏫</span>
+            <span>Rooms</span>
+        </button>
+
+        <button onclick="showPage('reports')" class="menu-item">
+            <span>📊</span>
+            <span>Reports</span>
+        </button>
+
+    </div>
+
+    <button onclick="logout()" class="sidebar-logout">
+        🚪 Logout
+    </button>
+
+</div>
+
+
+<!-- ================= MAIN ================= -->
+
+<div class="main">
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <button class="mobile-menu" onclick="toggleSidebar()">
+            ☰
+        </button>
+
+        <div>
+            <h3 id="pageTitle">Dashboard</h3>
+            <span>Class Schedule Management System</span>
+        </div>
+
+        <div class="admin" id="accountLabel">
+            👤 Account
+        </div>
+
+    </header>
+
+
+    <!-- ================= HOME ================= -->
+
+    <section id="home" class="page active-page">
+
+        <div class="page-heading">
+
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome to your class schedule management system.</p>
+            </div>
+
+        </div>
+
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon">👨‍🏫</div>
+                <div>
+                    <h2 id="teacherCount">0</h2>
+                    <p>Total Teachers</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🎓</div>
+                <div>
+                    <h2 id="studentCount">0</h2>
+                    <p>Total Students</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <div>
+                    <h2 id="scheduleCount">0</h2>
+                    <p>Total Classes</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🏫</div>
+                <div>
+                    <h2 id="roomCount">0</h2>
+                    <p>Total Rooms</p>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="content-card">
+
+            <div class="card-title">
+                <h2>📅 Today's Classes</h2>
+            </div>
+
+            <div id="todayClasses" class="today-list">
+                No classes scheduled.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= TEACHER ================= -->
+
+    <section id="teacher" class="page">
+
+        <div class="page-heading">
+
+            <div>
+                <h1>👨‍🏫 Teacher Management</h1>
+                <p>Manage teacher information.</p>
+            </div>
+
+        </div>
+
+
+        <div class="content-card">
+
+            <h2>Add Teacher</h2>
+
+            <form id="teacherForm">
+
+                <input type="hidden" id="teacherEditId">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>Teacher Name</label>
+                        <input
+                            type="text"
+                            id="teacherName"
+                            placeholder="Enter teacher name"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label>Teacher ID</label>
+                        <input
+                            type="text"
+                            id="teacherId"
+                            placeholder="Enter teacher ID"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label>Department</label>
+                        <input
+                            type="text"
+                            id="teacherDepartment"
+                            placeholder="e.g. College of IT"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label>Teacher Picture (optional)</label>
+                        <input type="file" id="teacherPhoto" accept="image/*" capture="environment" onchange="previewTeacherPhoto(this)">
+                        <img id="teacherPhotoPreview" class="teacher-photo-preview" alt="Teacher photo preview" hidden>
+                        <small class="field-help">Choose a photo from your phone or take a picture.</small>
+                    </div>
+
+                    <div>
+                        <label>Teacher Account Username</label>
+                        <input type="text" id="teacherUsername" placeholder="Create login username" autocomplete="off">
+                    </div>
+
+                    <div>
+                        <label>Teacher Account Password</label>
+                        <input type="password" id="teacherPassword" placeholder="Create login password" autocomplete="new-password">
+                        <small class="field-help">Required for new teacher accounts. Leave blank when editing to keep the current password.</small>
+                    </div>
+
+                    <div>
+                        <label>Subject</label>
+                        <input
+                            type="text"
+                            id="teacherSubject"
+                            placeholder="Subject handled"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="form-buttons">
+
+                    <button type="submit" class="pink-button">
+                        💾 Save Teacher
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="clearTeacherForm()"
+                        class="gray-button"
+                    >
+                        Clear
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <div class="content-card">
+
+            <div class="table-header">
+                <h2>Teacher List</h2>
+
+                <input
+                    type="text"
+                    id="teacherSearch"
+                    placeholder="🔍 Search teacher..."
+                    oninput="displayTeachers()"
+                >
+            </div>
+
+            <div class="table-scroll">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Photo</th>
+                            <th>Name</th>
+                            <th>Teacher ID</th>
+                            <th>Department</th>
+                            <th>Subject</th>
+                            <th>Login Username</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="teacherTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SCHEDULE ================= -->
+
+    <section id="schedule" class="page">
+
+        <div class="page-heading">
+
+            <div>
+                <h1>📅 Class Schedule</h1>
+                <p>Create and manage class schedules.</p>
+            </div>
+
+        </div>
+
+
+        <div class="content-card">
+
+            <h2>Add Class Schedule</h2>
+
+            <form id="scheduleForm">
+
+                <input type="hidden" id="scheduleEditId">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>Subject</label>
+                        <input
+                            type="text"
+                            id="subject"
+                            placeholder="e.g. Web Development"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label>Course & Year</label>
+                        <input
+                            type="text"
+                            id="course"
+                            placeholder="e.g. BSIT 3"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label>Teacher</label>
+                        <input
+                            type="text"
+                            id="scheduleTeacher"
+                            placeholder="Teacher name"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label>Day</label>
+                        <select id="day" required>
+                            <option value="">Select Day</option>
+                            <option value="MWF">MWF (Monday / Wednesday / Friday)</option>
+                            <option value="TTH">TTH (Tuesday / Thursday)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Start Time</label>
+                        <div class="time-select-group">
+                            <select id="startHour" aria-label="Start hour" required><option value="">Hour</option></select>
+                            <select id="startMinute" aria-label="Start minute" required><option value="">Minute</option></select>
+                            <select id="startPeriod" aria-label="Start AM or PM" required>
+                                <option value="">AM/PM</option><option value="AM">AM</option><option value="PM">PM</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label>End Time</label>
+                        <div class="time-select-group">
+                            <select id="endHour" aria-label="End hour" required><option value="">Hour</option></select>
+                            <select id="endMinute" aria-label="End minute" required><option value="">Minute</option></select>
+                            <select id="endPeriod" aria-label="End AM or PM" required>
+                                <option value="">AM/PM</option><option value="AM">AM</option><option value="PM">PM</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label>Room</label>
+                        <input
+                            type="text"
+                            id="scheduleRoom"
+                            placeholder="e.g. Room 201"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="form-buttons">
+
+                    <button type="submit" class="pink-button">
+                        💾 Save Schedule
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="clearScheduleForm()"
+                        class="gray-button"
+                    >
+                        Clear
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <div class="content-card">
+
+            <div class="table-header">
+
+                <h2>Schedule List</h2>
+
+                <div class="filter-group">
+
+                    <input
+                        type="text"
+                        id="scheduleSearch"
+                        placeholder="🔍 Search..."
+                        oninput="displaySchedules()"
+                    >
+
+                    <select
+                        id="dayFilter"
+                        onchange="displaySchedules()"
+                    >
+                        <option value="">All Days</option>
+                        <option value="MWF">MWF</option>
+                        <option value="TTH">TTH</option>
+                    </select>
+
+                    <button
+                        onclick="printSchedule()"
+                        class="yellow-button"
+                    >
+                        🖨 Print
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-scroll">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Course</th>
+                            <th>Teacher</th>
+                            <th>Day</th>
+                            <th>Time</th>
+                            <th>Room</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="scheduleTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= TEACHER PORTAL ================= -->
+    <section id="teacherPortal" class="page" hidden>
+        <div class="page-heading">
+            <div>
+                <h1>👨‍🏫 My Teaching Schedule</h1>
+                <p>View your assigned subjects and class schedules.</p>
+            </div>
+        </div>
+        <div class="content-card teacher-welcome-card">
+            <h2 id="teacherWelcome">Welcome, Teacher!</h2>
+            <p>Your schedule is based on the classes assigned to your teacher account.</p>
+        </div>
+        <div class="content-card">
+            <div class="table-header"><h2>📚 My Subjects</h2></div>
+            <div id="teacherSubjectCards" class="teacher-subject-grid">
+                <p>No subjects or schedules have been assigned yet.</p>
+            </div>
+        </div>
+        <div class="content-card" id="teacherScheduleCard">
+            <div class="table-header teacher-schedule-header">
+                <div>
+                    <h2 id="teacherScheduleTitle">All My Class Schedules</h2>
+                    <p id="teacherScheduleHint">All subjects assigned to your account.</p>
+                </div>
+                <div class="filter-group teacher-print-controls">
+                    <select id="teacherSubjectFilter" onchange="displayTeacherPortal()">
+                        <option value="">All My Subjects</option>
+                    </select>
+                    <button onclick="printTeacherSchedule()" class="yellow-button">🖨 Print My Schedule</button>
+                </div>
+            </div>
+            <div class="table-scroll">
+                <table class="teacher-schedule-table">
+                    <thead><tr><th>Subject</th><th>Course & Year</th><th>Day</th><th>Time</th><th>Room</th></tr></thead>
+                    <tbody id="teacherPortalScheduleTable"></tbody>
+                </table>
+            </div>
+            <p id="teacherScheduleEmpty" class="teacher-empty" hidden>No class schedules found for this subject.</p>
+        </div>
+    </section>
+
+    <!-- ================= STUDENTS ================= -->
+
+    <section id="students" class="page">
+
+        <div class="page-heading">
+
+            <div>
+                <h1>🎓 Student Management</h1>
+                <p>Manage student information.</p>
+            </div>
+
+        </div>
+
+
+        <div class="content-card">
+
+            <h2>Add Student</h2>
+
+            <form id="studentForm">
+
+                <input type="hidden" id="studentEditId">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>Student Name</label>
+                        <input
+                            type="text"
+                            id="studentName"
+                            placeholder="Full name"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label>Student ID</label>
+                        <input
+                            type="text"
+                            id="studentId"
+                            placeholder="Student ID"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label>Course</label>
+                        <input
+                            type="text"
+                            id="studentCourse"
+                            placeholder="e.g. BSIT"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label>Year Level</label>
+                        <select id="studentYear" required>
+                            <option value="">Select Year</option>
+                            <option>1st Year</option>
+                            <option>2nd Year</option>
+                            <option>3rd Year</option>
+                            <option>4th Year</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-buttons">
+
+                    <button type="submit" class="pink-button">
+                        💾 Save Student
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="clearStudentForm()"
+                        class="gray-button"
+                    >
+                        Clear
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <div class="content-card">
+
+            <div class="table-header">
+
+                <h2>Student List</h2>
+
+                <input
+                    type="text"
+                    id="studentSearch"
+                    placeholder="🔍 Search student..."
+                    oninput="displayStudents()"
+                >
+
+            </div>
+
+
+            <div class="table-scroll">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Student ID</th>
+                            <th>Course</th>
+                            <th>Year</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= ROOMS ================= -->
+
+    <section id="rooms" class="page">
+
+        <div class="page-heading">
+
+            <div>
+                <h1>🏫 Room Management</h1>
+                <p>Manage classrooms and room information.</p>
+            </div>
+
+        </div>
+
+
+        <div class="content-card">
+
+            <h2>Add Room</h2>
+
+            <form id="roomForm">
+
+                <input type="hidden" id="roomEditId">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>Room Name</label>
+                        <input
+                            type="text"
+                            id="roomName"
+                            placeholder="e.g. Room 201"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label>Building</label>
+                        <input
+                            type="text"
+                            id="building"
+                            placeholder="e.g. IT Building"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label>Capacity</label>
+                        <input
+                            type="number"
+                            id="capacity"
+                            placeholder="e.g. 40"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="form-buttons">
+
+                    <button type="submit" class="pink-button">
+                        💾 Save Room
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="clearRoomForm()"
+                        class="gray-button"
+                    >
+                        Clear
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <div class="content-card">
+
+            <h2>Room List</h2>
+
+            <div class="table-scroll">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Room</th>
+                            <th>Building</th>
+                            <th>Capacity</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="roomTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= REPORTS ================= -->
+
+    <section id="reports" class="page">
+
+        <div class="page-heading">
+
+            <div>
+                <h1>📊 Reports</h1>
+                <p>View and print system reports.</p>
+            </div>
+
+        </div>
+
+
+        <div class="report-grid">
+
+            <div class="report-card">
+
+                <div class="report-icon">👨‍🏫</div>
+
+                <h2>Teacher Report</h2>
+
+                <p>
+                    View the list of teachers registered
+                    in the system.
+                </p>
+
+                <button
+                    onclick="printTeachers()"
+                    class="pink-button"
+                >
+                    🖨 Print Report
+                </button>
+
+            </div>
+
+
+            <div class="report-card">
+
+                <div class="report-icon">📅</div>
+
+                <h2>Schedule Report</h2>
+
+                <p>
+                    Print all class schedules.
+                </p>
+
+                <button
+                    onclick="printSchedule()"
+                    class="pink-button"
+                >
+                    🖨 Print Report
+                </button>
+
+            </div>
+
+
+            <div class="report-card">
+
+                <div class="report-icon">🎓</div>
+
+                <h2>Student Report</h2>
+
+                <p>
+                    View the list of registered students.
+                </p>
+
+                <button
+                    onclick="printStudents()"
+                    class="pink-button"
+                >
+                    🖨 Print Report
+                </button>
+
+            </div>
+
+
+            <div class="report-card">
+
+                <div class="report-icon">🏫</div>
+
+                <h2>Room Report</h2>
+
+                <p>
+                    View all available classrooms.
+                </p>
+
+                <button
+                    onclick="printRooms()"
+                    class="pink-button"
+                >
+                    🖨 Print Report
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+      </div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
